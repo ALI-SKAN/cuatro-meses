@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4 Meses Contigo ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:   #ff6b9d;
+      --rose:   #c9184a;
+      --light:  #fff0f3;
+      --gold:   #ffd166;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a0010 0%, #3d0026 50%, #1a0010 100%);
+      font-family: 'Lato', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── Partículas de corazones ── */
+    #hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart-particle {
+      position: absolute;
+      bottom: -60px;
+      font-size: 1.4rem;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
+      10%  { opacity: 0.8; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(-110vh) rotate(25deg) scale(1.1); opacity: 0; }
+    }
+
+    /* ── Contenedor principal ── */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+
+    /* ── Encabezado ── */
+    .header {
+      text-align: center;
+      animation: fadeDown .9s ease both;
+    }
+
+    .header .tag {
+      font-size: .85rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      line-height: 1.1;
+      background: linear-gradient(90deg, #ff9dc4, #ff3e78, #ffb347);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 18px rgba(255,107,157,.45));
+    }
+
+    .header .subtitle {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #ffb3c6;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    /* ── Contador ── */
+    .counter-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp .9s .2s ease both;
+    }
+
+    .counter-box {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,107,157,.3);
+      border-radius: 16px;
+      padding: 18px 26px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      min-width: 90px;
+      transition: transform .3s;
+    }
+    .counter-box:hover { transform: translateY(-4px) scale(1.04); }
+
+    .counter-box .num {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.4rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .counter-box .label {
+      font-size: .72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffb3c6;
+      margin-top: 4px;
+    }
+
+    /* ── Carta ── */
+    .letter {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,107,157,.25);
+      border-radius: 24px;
+      padding: 40px 36px;
+      backdrop-filter: blur(12px);
+      line-height: 1.85;
+      font-size: 1.05rem;
+      color: #ffe0eb;
+      animation: fadeUp .9s .4s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 10rem;
+      color: rgba(255,107,157,.1);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .letter p { margin-bottom: 18px; }
+    .letter p:last-child { margin-bottom: 0; }
+
+    .letter .firma {
+      margin-top: 28px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: var(--pink);
+      text-align: right;
+    }
+
+    /* ── Galería de momentos ── */
+    .moments {
+      width: 100%;
+      animation: fadeUp .9s .55s ease both;
+    }
+
+    .moments h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--pink);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .moment-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,107,157,.2);
+      border-radius: 16px;
+      padding: 22px 16px;
+      text-align: center;
+      transition: transform .35s, box-shadow .35s;
+      cursor: default;
+    }
+    .moment-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(255,107,157,.25);
+    }
+
+    .moment-card .icon { font-size: 2.4rem; margin-bottom: 10px; }
+    .moment-card .title { font-family: 'Dancing Script', cursive; font-size: 1.15rem; color: var(--gold); margin-bottom: 6px; }
+    .moment-card .desc { font-size: .82rem; color: #ffb3c6; line-height: 1.5; }
+
+    /* ── Promesas ── */
+    .promises {
+      width: 100%;
+      animation: fadeUp .9s .7s ease both;
+    }
+
+    .promises h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--pink);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .promise-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .promise-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(255,255,255,.05);
+      border-left: 3px solid var(--pink);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      font-size: .97rem;
+      color: #ffe0eb;
+      transition: background .3s;
+    }
+    .promise-list li:hover { background: rgba(255,107,157,.12); }
+    .promise-list li span { font-size: 1.3rem; flex-shrink: 0; }
+
+    /* ── Cierre ── */
+    .closing {
+      text-align: center;
+      animation: fadeUp .9s .85s ease both;
+    }
+
+    .closing .big-heart {
+      font-size: 5rem;
+      display: inline-block;
+      animation: heartbeat 1.2s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      14%      { transform: scale(1.18); }
+      28%      { transform: scale(1); }
+      42%      { transform: scale(1.12); }
+      56%      { transform: scale(1); }
+    }
+
+    .closing p {
+      margin-top: 20px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.9rem;
+      background: linear-gradient(90deg, #ff9dc4, #ff3e78, #ffb347);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Animaciones generales ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Sparkles interactivos ── */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.3rem;
+      z-index: 9999;
+      animation: sparkleAnim .7s ease forwards;
+    }
+    @keyframes sparkleAnim {
+      0%   { transform: translate(0,0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="hearts-bg"></div>
+
+  <main>
+
+    <!-- Encabezado -->
+    <header class="header">
+      <p class="tag">02 · 04 · 2026</p>
+      <h1>4 Meses<br/>Contigo</h1>
+      <p class="subtitle">Y los que nos quedan por vivir ✨</p>
+    </header>
+
+    <!-- Contador en tiempo real -->
+    <div class="counter-grid" id="counter"></div>
+
+    <!-- Carta de amor -->
+    <section class="letter">
+      <p>
+        Hace cuatro meses estabamos mal y ahora estamos super happys amor xd, gracias por estas conmigo en las buenas
+        y malas, eres mi felicidad, eres mi esperanza, eres mi futuro, eres mi todo enserio, no sabes cuanto te amo
+        y te adoro.
+      </p>
+      <p>
+        Contigo aprendí que el amor de verdad no duele ni lastima, simplemente es paz, felicidad y mucho amor.
+        Está en tu sonrisa cuando hacemos llamadas, en tu risa cuando cuento
+        chistes malos, en esa mirada que me dice todo sin pronunciar ni una sola palabra...aaah esta en todos ladooos. Enserio amo que seas tu mi reina hermosa <3      </p>
+      <p>
+        Cuatro meses parecen poco, pero yo te conozco desde hace 3 años y se que pasamos por muchas cosas dificiles y se que mejoraremos dia a dia juntos mi amor, no es una opcion terminar ni alejarnos
+        la verdad es qyue nunca lo será, tenlo en cuenta si mi reina?.
+        Y lo mejor es que todavía nos queda toda una vida de "por primera vez".
+      </p>
+      <p>
+        Gracias por elegirme cada día. Gracias por ser exactamente quien eres.
+        Eres lo mejor que me ha pasado, y pienso recordártelo el resto de mis días.
+      </p>
+            <p>
+              tengo una noticia noticiosa ajndsajdhgjda es que le pregunte a mi papá sobre  si mi madre le dijo algo sobre nosotros y es que me dijo que no
+              pero que le cuente todo a mi padre xd otra vez me rei y le dije que ya sabia que se iba enterar y todo y que no tenia que contarle ya que el sabe todo, ahora mi mamá xd, la cosa es 
+              mi mamá dijo que esta bien todo solo que no le gusta que yo te diga en donde esoy ajshdgjasjas o sea te vio como a una toxica pero en verdad es por comunicacion y por respeto que nos tenemos
+              amo enserio que estemos juntos, ahora que mi madre acepta lo nuestro y se que no me lo dijo a la cara pero se que en su conciencia no sabe que hacer o decirme ps me siento happy de happys xd es que es
+              waaaw , enserio, ya lo tenemos todo y no nos rindamos nunca, siempre soluciones todo eh?
+              te amo muchoooo, mua mua muaaa
+      </p>
+      <p class="firma">Con todo mi amor ❤️</p>
+    </section>
+
+    <!-- Momentos -->
+    <section class="moments">
+      <h2>Nuestros momentos</h2>
+      <div class="moments-grid">
+        <div class="moment-card">
+          <div class="icon">🌅</div>
+          <div class="title">El primer día</div>
+          <div class="desc">El día que todo empezó y ninguno de los dos lo olvidará.</div>
+        </div>
+        <div class="moment-card">
+          <div class="icon">😂</div>
+          <div class="title">Las carcajadas</div>
+          <div class="desc">Esos momentos donde reímos hasta que nos duele la panza.</div>
+        </div>
+        <div class="moment-card">
+          <div class="icon">🌙</div>
+          <div class="title">Las noches largas</div>
+          <div class="desc">Hablar de todo y de nada hasta que amanece.</div>
+        </div>
+        <div class="moment-card">
+          <div class="icon">🤝</div>
+          <div class="title">El apoyo</div>
+          <div class="desc">Siempre ahí, en los días difíciles y en los fáciles.</div>
+        </div>
+        <div class="moment-card">
+          <div class="icon">🌟</div>
+          <div class="title">Los planes</div>
+          <div class="desc">Todo lo que vamos a vivir y todavía ni imaginamos.</div>
+        </div>
+        <div class="moment-card">
+          <div class="icon">💫</div>
+          <div class="title">Simplemente tú</div>
+          <div class="desc">Que existas y que seas mía, ya es suficiente.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promesas -->
+    <section class="promises">
+      <h2>Mis promesas para ti</h2>
+      <ul class="promise-list">
+        <li><span>💬</span> Siempre voy a escucharte, aunque ya sé la historia de memoria.</li>
+        <li><span>🛡️</span> Voy a estar en tus peores días, no solo en los bonitos.</li>
+        <li><span>😄</span> Nunca voy a dejar de hacerte reír, aunque mis chistes sean malísimos.</li>
+        <li><span>🌱</span> Voy a crecer contigo, aprender de ti y elegirte cada día.</li>
+        <li><span>🏡</span> Voy a construir contigo el hogar que los dos merecemos.</li>
+        <li><span>❤️</span> Voy a amarte cada día un poco más que el anterior.</li>
+      </ul>
+    </section>
+
+    <!-- Cierre -->
+    <div class="closing">
+      <div class="big-heart">❤️</div>
+      <p>Felices 4 meses, mi amor</p>
+    </div>
+
+  </main>
+
+  <script>
+    // ── Contador de tiempo desde el inicio ──────────────────────────────────
+    const start = new Date('2025-12-02T00:00:00');
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function updateCounter() {
+      const now  = new Date();
+      const diff = now - start;
+      const totalSecs = Math.floor(diff / 1000);
+      const secs  = totalSecs % 60;
+      const mins  = Math.floor(totalSecs / 60) % 60;
+      const hours = Math.floor(totalSecs / 3600) % 24;
+      const days  = Math.floor(totalSecs / 86400);
+
+      document.getElementById('counter').innerHTML = `
+        <div class="counter-box"><div class="num">${days}</div><div class="label">Días</div></div>
+        <div class="counter-box"><div class="num">${pad(hours)}</div><div class="label">Horas</div></div>
+        <div class="counter-box"><div class="num">${pad(mins)}</div><div class="label">Minutos</div></div>
+        <div class="counter-box"><div class="num">${pad(secs)}</div><div class="label">Segundos</div></div>
+      `;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // ── Corazones flotantes de fondo ────────────────────────────────────────
+    const emojis = ['❤️','💕','💖','💗','💓','🌹','✨','💫','🥰'];
+    const bg = document.getElementById('hearts-bg');
+
+    function spawnHeart() {
+      const el = document.createElement('div');
+      el.className = 'heart-particle';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left    = Math.random() * 100 + 'vw';
+      el.style.fontSize = (.8 + Math.random() * 1.4) + 'rem';
+      const dur = 7 + Math.random() * 10;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay   = Math.random() * -dur + 's';
+      bg.appendChild(el);
+      setTimeout(() => el.remove(), (dur + 2) * 1000);
+    }
+
+    for (let i = 0; i < 30; i++) spawnHeart();
+    setInterval(spawnHeart, 600);
+
+    // ── Sparkles al hacer clic ───────────────────────────────────────────────
+    document.addEventListener('click', (e) => {
+      const sparks = ['✨','💖','💫','⭐','🌟','❤️'];
+      for (let i = 0; i < 8; i++) {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.textContent = sparks[Math.floor(Math.random() * sparks.length)];
+        s.style.left = e.clientX + 'px';
+        s.style.top  = e.clientY + 'px';
+        const angle = Math.random() * Math.PI * 2;
+        const dist  = 60 + Math.random() * 80;
+        s.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        s.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 700);
+      }
+    });
+  </script>
+</body>
+</html>
